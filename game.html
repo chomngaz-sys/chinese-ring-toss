@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>เกมตอบคำศัพท์จีน โยนห่วงล่าของรางวัล</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:"Noto Sans Thai",sans-serif;color:#2d1e17;background:linear-gradient(#fff5e4,#ffe3b8);overflow-x:hidden}
+.wrap{max-width:780px;margin:0 auto;padding:0 12px 26px}.bunting svg{width:100%;height:32px;display:block}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#fff;border-radius:99px;padding:7px 12px;box-shadow:0 5px 16px #4a2a1214;margin-bottom:12px}
+.brand{font-weight:800;color:#d94322;font-size:.95rem}.pills{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill,.ibtn{border:1.5px solid #ffd5a8;background:#fff4e6;border-radius:99px;padding:4px 10px;font:700 .82rem inherit;color:#2d1e17}.ibtn{background:#fff;border-color:#e7d5c3;cursor:pointer}
+.scr{display:none}.scr.on{display:block}.panel{background:#fff;border:2px solid #ffe4c4;border-radius:22px;padding:18px;box-shadow:0 10px 26px #4a2a121a}
+.hero{text-align:center}.hero h1{margin:6px 0;color:#c23616;font-size:1.5rem}.hero p{margin:0 auto 14px;max-width:480px;color:#6b5346;font-size:.92rem}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-bottom:16px}.chip{border:2px solid #f0d7bd;background:#fffaf3;border-radius:99px;padding:7px 13px;font:700 .86rem inherit;cursor:pointer}
+.chip.on{background:#ffefe8;border-color:#ff5e3a;color:#d94322}
+.btn{border:none;border-bottom:4px solid #d94322;background:#ff5e3a;color:#fff;border-radius:15px;padding:11px 22px;font:800 1rem inherit;cursor:pointer}
+.btn.g{background:#22c55e;border-color:#15803d}.btn.b{background:#1e90ff;border-color:#0b6bcb}.btn:disabled{opacity:.5;cursor:not-allowed}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.sbadge{background:#e0f2fe;color:#0369a1;border-radius:99px;padding:4px 11px;font-weight:800;font-size:.82rem}
+.qcard{background:#fffaf3;border:2px solid #fce1bd;border-radius:18px;padding:16px;text-align:center;margin-bottom:12px}
+.qcat{display:inline-block;background:#ffece5;color:#d94322;border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.qemo{font-size:3rem;margin:6px 0 4px}.qrow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.qword{font-family:"Noto Sans SC",sans-serif;font-size:2.3rem;font-weight:900;color:#1e293b}
+.spk{border:1.5px solid #bae6fd;background:#e0f2fe;color:#0369a1;border-radius:99px;padding:4px 10px;font:700 .8rem inherit;cursor:pointer}
+.rrow{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:6px}
+.py{background:#fef3c7;border:1.5px solid #fcd34d;color:#92400e;border-radius:99px;padding:3px 12px;font-weight:700;font-size:1rem}
+.rd{background:#e0f2fe;border:1.5px solid #7dd3fc;color:#075985;border-radius:99px;padding:3px 11px;font-weight:700;font-size:.92rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.opt{display:flex;align-items:center;gap:8px;text-align:left;padding:12px;border-radius:14px;border:2px solid #ead8c5;border-bottom:4px solid #dec6ad;background:#fff;font:700 .98rem inherit;cursor:pointer}
+.opt .lt{width:26px;height:26px;border-radius:50%;background:#fff1e2;color:#d94322;display:flex;align-items:center;justify-content:center;font-size:.82rem;flex-shrink:0}
+.opt.ok{background:#dcfce7;border-color:#22c55e;color:#14532d}.opt.bad{background:#fee2e2;border-color:#ef4444;color:#7f1d1d}
+.fb{display:none;border-radius:14px;padding:11px 13px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fb.show{display:flex}.fb.ok{background:#ecfdf5;border:2px solid #86efac;color:#14532d}.fb.bad{background:#fef2f2;border:2px solid #fca5a5;color:#7f1d1d}
+.cwrap{position:relative;width:100%;aspect-ratio:16/10;min-height:280px;border-radius:16px;overflow:hidden;border:3px solid #d49b63;background:#fdf2df;touch-action:none}
+#cv{width:100%;height:100%;display:block}
+.ctrls{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:10px;background:#fff9f0;border:1.5px solid #f7dcc0;border-radius:14px;padding:9px}
+.ctrls label{font-size:.8rem;font-weight:700;display:flex;justify-content:space-between}.ctrls input{width:100%;accent-color:#ff5e3a}
+.res{display:none;margin-top:9px;padding:10px 12px;border-radius:13px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;font-size:.9rem}
+.res.show{display:flex}.res.win{background:#fef9c3;border:2px solid #facc15;color:#713f12}.res.miss{background:#f1f5f9;border:2px solid #cbd5e1;color:#334155}
+.modal{position:fixed;inset:0;background:#21130a88;display:none;align-items:center;justify-content:center;padding:14px;z-index:20}.modal.on{display:flex}
+.mcard{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:18px;border:3px solid #ffd5a8;text-align:center;max-height:82vh;overflow:auto}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:8px;margin:12px 0}.pitem{background:#fff9f0;border:1.5px solid #fde2be;border-radius:12px;padding:8px;font-size:.8rem;font-weight:700}
+@media(max-width:580px){.opts,.ctrls{grid-template-columns:1fr}.cwrap{aspect-ratio:4/3}}
+</style></head><body>
+<div class="bunting"><svg viewBox="0 0 600 32" preserveAspectRatio="none"><polygon points="0,0 50,0 25,28" fill="#ff5e3a"/><polygon points="50,0 100,0 75,30" fill="#f59e0b"/><polygon points="100,0 150,0 125,28" fill="#22c55e"/><polygon points="150,0 200,0 175,30" fill="#1e90ff"/><polygon points="200,0 250,0 225,28" fill="#ec4899"/><polygon points="250,0 300,0 275,30" fill="#ff5e3a"/><polygon points="300,0 350,0 325,28" fill="#f59e0b"/><polygon points="350,0 400,0 375,30" fill="#22c55e"/><polygon points="400,0 450,0 425,28" fill="#1e90ff"/><polygon points="450,0 500,0 475,30" fill="#ec4899"/><polygon points="500,0 550,0 525,28" fill="#ff5e3a"/><polygon points="550,0 600,0 575,30" fill="#f59e0b"/></svg></div>
+<div class="wrap">
+<div class="bar"><span class="brand">🎪 ซุ้มคำศัพท์จีนโยนห่วง</span><div class="pills"><span class="pill">⭐ <b id="sc">0</b></span><span class="pill">⭕ <b id="rg">0</b></span><button class="ibtn" id="pbtn">🎁 (<b id="pc">0</b>)</button><button class="ibtn" id="mbtn">🔊</button></div></div>
+<section id="sHome" class="scr on panel hero"><div style="font-size:2.9rem">⭕🍾🎁</div><h1>เกมตอบคำศัพท์จีน โยนห่วงล่าของรางวัล</h1><p>ทายคำศัพท์จีนพร้อมพินอินและคำอ่านไทย ตอบถูกได้ห่วงไปโยนเข้าขวดลุ้นของรางวัล!</p>
+<div class="chips" id="chips"><button class="chip on" data-c="all">🌈 รวม</button><button class="chip" data-c="f">🍎 ผลไม้</button><button class="chip" data-c="a">🐶 สัตว์</button><button class="chip" data-c="o">🎒 อื่น ๆ</button></div>
+<button class="btn" id="startBtn">เริ่มเล่นเลย ▶</button></section>
+<section id="sQuiz" class="scr panel"><div class="shead"><span class="sbadge" id="qbadge">ข้อ 1/10</span><button class="ibtn" id="homeBtn">🏠 หน้าแรก</button></div>
+<div class="qcard"><div class="qcat" id="qcat"></div><div class="qemo" id="qemo">❓</div><div class="qrow"><span class="qword" id="qword"></span><button class="spk" id="spkBtn">🔊 ฟังเสียงจีน</button></div>
+<div class="rrow"><span class="py" id="qpy"></span><span class="rd" id="qrd"></span></div><div style="font-size:.88rem;color:#6b5346;margin-top:5px">คำศัพท์นี้แปลว่าอะไร?</div></div>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"><div><strong id="fbt"></strong><div id="fbd" style="font-size:.85rem"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn g" id="goToss">ไปโยนห่วง ⭕</button><button class="btn b" id="nextQ">ข้อต่อไป ➡</button></div></div></section>
+<section id="sToss" class="scr panel"><div class="shead"><span class="sbadge" style="background:#fef3c7;color:#b45309">⭕ ลานโยนห่วง</span><button class="ibtn" id="backQ">📝 ตอบเพิ่ม</button></div>
+<div class="cwrap"><canvas id="cv"></canvas></div>
+<div class="ctrls"><div><label><span>↔️ ทิศทาง</span><span id="atxt">กลาง</span></label><input type="range" id="aim" min="-100" max="100" value="0"/></div>
+<div><label><span>💪 แรงโยน</span><span id="ptxt">62%</span></label><input type="range" id="pow" min="25" max="100" value="62"/></div>
+<button class="btn" id="thBtn">โยนห่วง! ⭕</button></div>
+<div class="res" id="res"><span id="rtxt"></span><div style="display:flex;gap:6px"><button class="btn b" id="againBtn" style="padding:7px 12px;font-size:.85rem">โยนต่อ</button><button class="btn g" id="contBtn" style="padding:7px 12px;font-size:.85rem">ข้อต่อไป ➡</button></div></div></section></div>
+<div class="modal" id="pMod"><div class="mcard"><h2 style="margin:0;color:#d94322">🎁 ของรางวัลของฉัน</h2><div id="pBody"></div><button class="btn" id="cpMod">ปิด</button></div></div>
+<script>
+const V=[
+["苹果","píng guǒ","ผิงกั่ว","แอปเปิล","🍎","f"],["香蕉","xiāng jiāo","เซียงเจียว","กล้วย","🍌","f"],["橙子","chéng zi","เฉิงจื่อ","ส้ม","🍊","f"],["芒果","máng guǒ","หมางกั่ว","มะม่วง","🥭","f"],["西瓜","xī guā","ซีกวา","แตงโม","🍉","f"],
+["葡萄","pú tao","ผูเถา","องุ่น","🍇","f"],["草莓","cǎo méi","เฉ่าเหมย","สตรอว์เบอร์รี","🍓","f"],["菠萝","bō luó","ปัวหลัว","สับปะรด","🍍","f"],["椰子","yē zi","เยจื่อ","มะพร้าว","🥥","f"],["桃子","táo zi","เถาจื่อ","ลูกพีช","🍑","f"],
+["猫","māo","เมา","แมว","🐱","a"],["狗","gǒu","โก่ว","สุนัข","🐶","a"],["大象","dà xiàng","ต้าเซี่ยง","ช้าง","🐘","a"],["兔子","tù zi","ทู่จื่อ","กระต่าย","🐰","a"],["老虎","lǎo hǔ","เหลาหู่","เสือ","🐯","a"],
+["猴子","hóu zi","โหวจื่อ","ลิง","🐵","a"],["鸟","niǎo","เหนี่ยว","นก","🐦","a"],["乌龟","wū guī","อูกุย","เต่า","🐢","a"],["海豚","hǎi tún","ไห่ถุน","โลมา","🐬","a"],["长颈鹿","cháng jǐng lù","ฉางจิ่งลู่","ยีราฟ","🦒","a"],
+["书","shū","ซู","หนังสือ","📚","o"],["铅笔","qiān bǐ","เชียนปี่","ดินสอ","✏️","o"],["雨伞","yǔ sǎn","อวี่ส่าน","ร่ม","☂️","o"],["自行车","zì xíng chē","จื้อสิงเชอ","จักรยาน","🚲","o"],["彩虹","cǎi hóng","ไฉ่หง","สายรุ้ง","🌈","o"],
+["时钟","shí zhōng","สือจง","นาฬิกา","⏰","o"],["星星","xīng xīng","ซิงซิง","ดวงดาว","⭐","o"],["冰淇淋","bīng qí lín","ปิงฉีหลิน","ไอศกรีม","🍦","o"],["书包","shū bāo","ซูเปา","กระเป๋านักเรียน","🎒","o"],["花","huā","ฮวา","ดอกไม้","🌸","o"]
+],CN={f:"🍎 ผลไม้",a:"🐶 สัตว์",o:"🎒 ของใช้และอื่น ๆ"},B=[
+{id:"teddy",r:0,x:.28,y:.34,s:.8,c:"#ef4444",p:"ตุ๊กตาหมี",e:"🧸",pt:100,nr:24},{id:"crown",r:0,x:.5,y:.32,s:.82,c:"#f59e0b",p:"รางวัลใหญ่!",e:"👑",pt:150,nr:23},{id:"hp",r:0,x:.72,y:.34,s:.8,c:"#8b5cf6",p:"หูฟังจิ๋ว",e:"🎧",pt:100,nr:24},
+{id:"cd",r:1,x:.2,y:.49,s:1,c:"#22c55e",p:"ลูกอม",e:"🍬",pt:30,nr:29},{id:"pn",r:1,x:.4,y:.51,s:1,c:"#3b82f6",p:"ดินสอสี",e:"✏️",pt:40,nr:29},{id:"st",r:1,x:.6,y:.51,s:1,c:"#ec4899",p:"สติกเกอร์",e:"🌟",pt:40,nr:29},{id:"sn",r:1,x:.8,y:.49,s:1,c:"#f97316",p:"ขนมกรุบ",e:"🍿",pt:30,nr:29}];
+  let S={cat:"all",sc:0,rg:0,str:0,qi:0,dk:[],q:null,ans:false,pz:{},mute:false},ac=null,cv=document.getElementById("cv"),cx=cv.getContext("2d"),cw=600,ch=380,raf=0,th=null,land=[],pt=[];
+const $=id=>document.getElementById(id),sh=a=>[...a].sort(()=>Math.random()-.5),tp=()=>Object.values(S.pz).reduce((s,x)=>s+x.n,0);
+function tn(f,d,v=.1,dl=0){if(S.mute)return;try{if(!ac)ac=new(AudioContext||webkitAudioContext);const t=ac.currentTime+dl,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
+function hud(){$("sc").textContent=S.sc;$("rg").textContent=S.rg;$("pc").textContent=tp();$("thBtn").disabled=S.rg<=0||!!th}
+function scr(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));if(id==="sToss"){rsz();$("res").className="res";hud();loop()}}
+function start(){S={cat:S.cat,sc:0,rg:0,str:0,qi:0,dk:sh(S.cat==="all"?V:V.filter(x=>x[5]===S.cat)).slice(0,10),q:null,ans:false,pz:{},mute:S.mute};land=[];hud();loadQ();scr("sQuiz")}
+function loadQ(){if(S.qi>=S.dk.length){showP(1);return}S.ans=false;const q=S.dk[S.qi];S.q=q;$("qbadge").textContent=`ข้อ ${S.qi+1}/${S.dk.length}`;$("qcat").textContent=CN[q[5]];$("qemo").textContent="❓";$("qword").textContent=q[0];$("qpy").textContent=q[1];$("qrd").textContent=`อ่านว่า: ${q[2]}`;
+const chs=sh([q,...sh(V.filter(x=>x[0]!==q[0])).slice(0,3)]),L=["ก","ข","ค","ง"];$("opts").innerHTML="";
+chs.forEach((c,i)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<span class="lt">${L[i]}</span>${c[3]}`;b.onclick=()=>ans(c,b);$("opts").appendChild(b)});$("fb").className="fb"}
+function ans(c,b){if(S.ans)return;S.ans=true;const q=S.q,ok=c[0]===q[0];$("qemo").textContent=q[4];document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent.slice(1)===q[3])x.classList.add("ok")});
+if(ok){tn(523,.12);tn(784,.2,.12,.1);S.str++;const g=S.str>=3?2:1;S.rg+=g;S.sc+=10;$("fbt").textContent=g>1?`ถูก ${S.str} ข้อติด ได้โบนัส ${g} ห่วง! 🎉`:"ตอบถูกต้อง ✅";$("fbd").textContent=`${q[0]} (${q[1]} • ${q[2]}) = ${q[3]}`;$("fb").className="fb show ok";$("goToss").style.display="inline-block"}
+else{tn(240,.2);S.str=0;b.classList.add("bad");$("fbt").textContent="ยังไม่ถูกนะ ข้อหน้าลองใหม่ 💪";$("fbd").textContent=`เฉลย: ${q[0]} (${q[1]} • ${q[2]}) = ${q[3]}`;$("fb").className="fb show bad";$("goToss").style.display=S.rg>0?"inline-block":"none"}hud()}
+function showP(end){const l=Object.values(S.pz);$("pBody").innerHTML=(end?`<p>จบครบ ${S.dk.length} ข้อ • คะแนน <b>${S.sc}</b> • รางวัล <b>${tp()}</b> ชิ้น</p>`:"")+(l.length?`<div class="pgrid">${l.map(x=>`<div class="pitem"><div style="font-size:1.8rem">${x.e}</div>${x.p}<br>x${x.n}</div>`).join("")}</div>`:`<p style="color:#6b5346">ยังไม่มีของรางวัล ลองโยนห่วงเข้าขวดดูนะ!</p>`);$("pMod").classList.add("on")}
+function rsz(){const r=cv.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cw=Math.max(280,r.width);ch=Math.max(240,r.height);cv.width=cw*d;cv.height=ch*d;cx.setTransform(d,0,0,d,0,0)}
+function bm(b){const s=b.s*Math.min(cw/640,ch/400)*1.08,bw=44*s,bh=62*s,nw=17*s,nh=24*s,by=(b.y+.22)*ch;return{x:b.x*cw,by,s,bw,bh,nw,nh,cy:by-bh-nh,hr:b.nr*s*1.25}}
+function tgt(){return{x:cw*.5+(+$("aim").value/100)*cw*.36,y:ch*(.64-((+$("pow").value-25)/75)*.4)}}
+function ring(x,y,rx,ry,col="#facc15"){cx.save();cx.strokeStyle="#b45309";cx.lineWidth=Math.max(5,rx*.24);cx.beginPath();cx.ellipse(x,y,rx,ry,0,0,7);cx.stroke();cx.strokeStyle=col;cx.lineWidth=Math.max(3,rx*.16);cx.beginPath();cx.ellipse(x,y,rx,ry,0,0,7);cx.stroke();cx.restore()}
+function hit(x,y){let best=null,bd=1e9;for(const b of B){const m=bm(b),d=Math.hypot(x-m.x,(y-m.cy-6)*1.15);if(d<=m.hr&&d<bd){bd=d;best={b,m}}}return best}
+function loop(){if(!$("sToss").classList.contains("on"))return;cx.fillStyle="#ffe8c8";cx.fillRect(0,0,cw,ch);cx.fillStyle="#cc8b52";cx.fillRect(0,ch*.38,cw,ch);
+B.forEach(b=>{const m=bm(b);cx.fillStyle=b.c;cx.beginPath();cx.roundRect(m.x-m.bw/2,m.by-m.bh,m.bw,m.bh,12*m.s);cx.fill();cx.fillRect(m.x-m.nw/2,m.cy,m.nw,m.nh+4);cx.fillStyle="#fff";cx.beginPath();cx.roundRect(m.x-m.bw*.42,m.by-m.bh*.72,m.bw*.84,m.bh*.5,5);cx.fill();cx.font=`${Math.round(20*m.s)}px sans-serif`;cx.textAlign="center";cx.textBaseline="middle";cx.fillText(b.e,m.x,m.by-m.bh*.46);land.filter(id=>id===b.id).slice(-3).forEach((_,i)=>ring(m.x,m.cy+20*m.s-i*4,m.nw*1.15,5*m.s))});
+if(S.rg>0&&!th){const t=tgt();for(let i=1;i<=10;i++){const k=i/11;cx.fillStyle="#fff";cx.beginPath();cx.arc(cw*.5+(t.x-cw*.5)*k,ch*.88+(t.y-ch*.88)*k-Math.sin(Math.PI*k)*ch*.22,3,0,7);cx.fill()}cx.strokeStyle=hit(t.x,t.y)?"#fde047":"#fff";cx.lineWidth=2.5;cx.beginPath();cx.ellipse(t.x,t.y,22,8,0,0,7);cx.stroke();ring(cw*.5,ch*.88,32,13)}
+if(th){th.t+=.03;const k=Math.min(1,th.t);ring(th.sx+(th.tx-th.sx)*k,th.sy+(th.ty-th.sy)*k-Math.sin(Math.PI*k)*ch*.22,32-k*14,13-k*6);if(k>=1){const h=hit(th.tx,th.ty);th=null;if(h){tn(659,.15);tn(1046,.3,.14,.1);S.sc+=h.b.pt;S.pz[h.b.id]=S.pz[h.b.id]||{e:h.b.e,p:h.b.p,n:0};S.pz[h.b.id].n++;land.push(h.b.id);for(let i=0;i<22;i++)pt.push({x:h.m.x,y:h.m.cy,vx:(Math.random()-.5)*6,vy:-Math.random()*5,l:1,c:["#ff5e3a","#facc15","#22c55e","#3b82f6"][i%4]});$("res").className="res show win";$("rtxt").textContent=`🎉 เข้าขวด! ได้ ${h.b.e} ${h.b.p} (+${h.b.pt})`}else{tn(220,.15);$("res").className="res show miss";$("rtxt").textContent=S.rg>0?"อุ๊ย เฉียดไปนิด ลองโยนใหม่นะ":"พลาดนิดเดียว ตอบเพิ่มเพื่อรับห่วงนะ"}$("againBtn").style.display=S.rg>0?"inline-block":"none";hud()}}
+pt=pt.filter(p=>p.l>0);pt.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.l-=.025;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,5,5)});raf=requestAnimationFrame(loop)}
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));S.cat=b.dataset.c};
+$("startBtn").onclick=start;$("homeBtn").onclick=()=>scr("sHome");$("goToss").onclick=()=>scr("sToss");$("nextQ").onclick=$("contBtn").onclick=()=>{S.qi++;loadQ();scr("sQuiz")};$("backQ").onclick=()=>S.ans?(S.qi++,loadQ(),scr("sQuiz")):scr("sQuiz");
+$("spkBtn").onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S.q[0]);u.lang="zh-CN";u.rate=.82;speechSynthesis.speak(u)}catch{}};
+$("aim").oninput=()=>$("atxt").textContent=Math.abs(+$("aim").value)<8?"กลาง":+$("aim").value<0?`ซ้าย ${-$("aim").value}%`:`ขวา ${$("aim").value}%`;$("pow").oninput=()=>$("ptxt").textContent=$("pow").value+"%";
+$("thBtn").onclick=()=>{if(S.rg<=0||th)return;S.rg--;const t=tgt();th={sx:cw*.5,sy:ch*.88,tx:t.x+(Math.random()-.5)*12,ty:t.y+(Math.random()-.5)*8,t:0};$("res").className="res";hud()};
+$("againBtn").onclick=()=>$("res").className="res";$("mbtn").onclick=()=>{S.mute=!S.mute;$("mbtn").textContent=S.mute?"🔇":"🔊"};$("pbtn").onclick=()=>showP(0);$("cpMod").onclick=()=>$("pMod").classList.remove("on");addEventListener("resize",()=>{$("sToss").classList.contains("on")&&rsz()});
+</script></body></html>
