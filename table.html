@@ -10,8 +10,13 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      height: 100%;
+    }
+
     table {
       width: 100%;
+      min-height: 100vh;
       border-collapse: collapse;
       text-align: center;
       font-family: sans-serif;
@@ -36,8 +41,11 @@
       margin-top: 5px;
     }
 
-    .content-row {
-      height: 450px;
+    /* ลบเส้นคั่นด้านล่างออก ให้ 3 ช่องยืดยาวลงไปได้เรื่อย ๆ */
+    .content-row td {
+      border-bottom: none;
+      vertical-align: top;
+      padding-top: 40px;
     }
 
     .left {
@@ -50,10 +58,6 @@
 
     .right {
       width: 22%;
-    }
-
-    .footer {
-      height: 120px;
     }
   </style>
 </head>
@@ -68,16 +72,11 @@
       </td>
     </tr>
 
-    <!-- แถวเนื้อหา (แบ่ง 3 ช่อง: ซ้าย / เนื้อหา / ขวา) -->
+    <!-- แถวเนื้อหา (แบ่ง 3 ช่อง: ซ้าย / เนื้อหา / ขวา ไม่มีเส้นปิดด้านล่าง) -->
     <tr class="content-row">
       <td class="left">ซ้าย</td>
       <td class="center">เนื้อหา</td>
       <td class="right">ขวา</td>
-    </tr>
-
-    <!-- แถวล่างสุด (รวม 3 ช่อง เหมือนในภาพที่ 3) -->
-    <tr>
-      <td colspan="3" class="footer"></td>
     </tr>
   </table>
 
