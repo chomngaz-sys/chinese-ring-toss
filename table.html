@@ -10,13 +10,8 @@
       box-sizing: border-box;
     }
 
-    html, body {
-      height: 100%;
-    }
-
     table {
       width: 100%;
-      min-height: 100vh;
       border-collapse: collapse;
       text-align: center;
       font-family: sans-serif;
@@ -29,34 +24,33 @@
     }
 
     .header {
-      height: 100px;
-      font-size: 20px;
+      height: 75px;
+      font-size: 18px;
       font-weight: bold;
     }
 
     .header span {
       display: block;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: normal;
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
-    .content-row td {
-      border-bottom: 1px solid #000;
-      vertical-align: top;
-      padding-top: 40px;
+    /* กำหนดความสูงประมาณ 70% ของจอ เพื่อให้เห็นเส้นล่างลอยเหนือขอบจอเหมือนภาพที่ 2 */
+    .content-row {
+      height: 70vh;
     }
 
     .left {
-      width: 22%;
+      width: 25%;
     }
 
     .center {
-      width: 56%;
+      width: 50%;
     }
 
     .right {
-      width: 22%;
+      width: 25%;
     }
   </style>
 </head>
@@ -71,7 +65,7 @@
       </td>
     </tr>
 
-    <!-- แถวเนื้อหา (แบ่ง 3 ช่อง: ซ้าย / เนื้อหา / ขวา มีเส้นปิดด้านล่าง 1 เส้น) -->
+    <!-- แถวเนื้อหา (แบ่ง 3 ช่อง: ซ้าย / เนื้อหา / ขวา) -->
     <tr class="content-row">
       <td class="left">ซ้าย</td>
       <td class="center">เนื้อหา</td>
