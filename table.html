@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ตารางเก็บคะแนนเบื้องต้น</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-family: sans-serif;
+    }
+
+    td {
+      border: 1px solid #000;
+      padding: 15px;
+      vertical-align: middle;
+    }
+
+    .header {
+      height: 100px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .header span {
+      display: block;
+      font-size: 16px;
+      font-weight: normal;
+      margin-top: 5px;
+    }
+
+    .content-row {
+      height: 450px;
+    }
+
+    .left {
+      width: 22%;
+    }
+
+    .center {
+      width: 56%;
+    }
+
+    .right {
+      width: 22%;
+    }
+
+    .footer {
+      height: 120px;
+    }
+  </style>
+</head>
+<body>
+
+  <table>
+    <!-- แถวหัวตาราง (รวม 3 ช่อง) -->
+    <tr>
+      <td colspan="3" class="header">
+        เก็บคะแนนเบื้องต้น
+        <span>ชื่อ-นามสกุล</span>
+      </td>
+    </tr>
+
+    <!-- แถวเนื้อหา (แบ่ง 3 ช่อง: ซ้าย / เนื้อหา / ขวา) -->
+    <tr class="content-row">
+      <td class="left">ซ้าย</td>
+      <td class="center">เนื้อหา</td>
+      <td class="right">ขวา</td>
+    </tr>
+
+    <!-- แถวล่างสุด (รวม 3 ช่อง เหมือนในภาพที่ 3) -->
+    <tr>
+      <td colspan="3" class="footer"></td>
+    </tr>
+  </table>
+
+</body>
+</html>
